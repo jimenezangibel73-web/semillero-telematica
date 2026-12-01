@@ -5,6 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mi ruta de aprendizaje en telemática</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .panel h4 { margin: 20px 0 8px; font-size: 1.05rem; }
+    .entiende {
+      background: var(--fondo);
+      border-left: 5px solid var(--azul);
+      border-radius: 8px;
+      padding: 4px 16px 10px;
+      margin: 14px 0;
+    }
+    .entiende h4 { margin-top: 12px; }
+    .entiende ul { padding-left: 20px; }
+    .entiende li { margin-bottom: 6px; }
+    .pregunta {
+      background: var(--fondo);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+    .op {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--tarjeta);
+      color: var(--texto);
+      border: 2px solid var(--borde);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin: 6px 0;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .op:hover:not(:disabled) { border-color: var(--azul); }
+    .op.correcta { border-color: #12b886; background: rgba(18, 184, 134, 0.15); }
+    .op.incorrecta { border-color: #e03131; background: rgba(224, 49, 49, 0.12); }
+    .expl { margin: 6px 0 0; font-size: 0.92rem; color: var(--suave); }
+    #quiz-score { font-weight: bold; }
+  </style>
 </head>
 <body>
 
@@ -41,6 +79,7 @@
       <button class="opcion" data-etapa="1">Uso el computador, pero nunca he programado</button>
       <button class="opcion" data-etapa="2">He programado un poco y quiero ver redes</button>
       <button class="opcion" data-etapa="3">Ya vi redes y quiero probar Arduino</button>
+      <button class="opcion" data-etapa="5">Quiero empezar por plantear mi investigación</button>
       <button class="opcion" data-etapa="6">Ya sé lo básico y quiero hacer mi proyecto</button>
     </div>
     <p id="resultado-test" class="resultado"></p>
@@ -84,8 +123,9 @@
 <script>
 /* ============================================================
    AQUÍ ESTÁ TODO EL CONTENIDO DE LAS ETAPAS.
+   Cada etapa puede tener estas partes (las marcadas con * son opcionales):
+     logro, entiende*, pasos, reto, evidencia*, preguntas*
    Para cambiar un texto, edita lo que está entre comillas invertidas.
-   Para agregar un paso, copia una línea de "pasos" y cámbiale el texto.
    ============================================================ */
 var etapas = [
   {
@@ -169,20 +209,91 @@ void loop() {
   },
   {
     icono: "🔬", titulo: "Investigar",
-    logro: "Tener una idea de proyecto clara y con fuentes.",
+    logro: "Tener una pregunta de investigación clara, objetivos y 3 fuentes que la respalden.",
+    entiende: `
+      <p>Investigar es buscar la respuesta a una pregunta de forma ordenada, con evidencia y no solo con opiniones. Un proyecto de investigación se arma con estas piezas:</p>
+      <ul>
+        <li><strong>Problema:</strong> una situación que quieres entender o mejorar. Ejemplo: los estudiantes nuevos quieren aprender telemática, pero no tienen equipos ni una ruta clara.</li>
+        <li><strong>Pregunta de investigación:</strong> el problema convertido en una pregunta concreta que se pueda responder con datos.</li>
+        <li><strong>Objetivo general:</strong> lo que quieres lograr en total. Empieza con un verbo en infinitivo: identificar, analizar, diseñar.</li>
+        <li><strong>Objetivos específicos:</strong> los pasos pequeños que te llevan al objetivo general.</li>
+        <li><strong>Fuentes:</strong> libros, artículos o datos de otras personas que respaldan lo que dices. Se citan con autor, año y título.</li>
+        <li><strong>Método:</strong> cómo vas a recoger la información (una encuesta, una observación, un experimento).</li>
+      </ul>
+      <p>Una buena pregunta es concreta, no se responde con un simple sí o no y se puede contestar con datos que realmente puedas conseguir.</p>
+    `,
     pasos: [
-      `Escribe en 5 líneas el problema que quieres estudiar.`,
-      `Conviértelo en una pregunta de investigación.`,
-      `Busca 3 fuentes en <a href="https://scholar.google.com" target="_blank">Google Académico</a> y anota autor, año y título.`,
-      `Escribe un objetivo general y tres objetivos específicos. Ejemplo:<pre>General: identificar las barreras que tienen los
+      `Escribe en 5 líneas el problema que quieres estudiar. Ejemplo:<pre>Muchos estudiantes de primeros semestres quieren
+aprender telemática, pero no tienen computador propio
+ni saben por dónde empezar. Eso limita su
+participación en el semillero.</pre>`,
+      `Conviértelo en una pregunta y revisa que sea concreta y que se pueda responder con datos. Ejemplo:<pre>¿Qué dificultades tienen los estudiantes de primeros
+semestres para aprender programación, redes y Arduino,
+y qué recursos les ayudarían?</pre>`,
+      `Busca 3 fuentes en <a href="https://scholar.google.com" target="_blank">Google Académico</a>. Prueba con palabras clave como <code>barreras aprendizaje programación estudiantes universitarios</code>. Anota autor, año, título y enlace de cada una.`,
+      `Escribe un objetivo general y tres específicos. Ejemplo:<pre>General: identificar las barreras que tienen los
 estudiantes nuevos para aprender telemática.
 
 Específicos:
 1. Conocer qué herramientas y equipos tienen.
 2. Identificar qué les impide aprender más.
-3. Proponer una ruta de formación para el semillero.</pre>`
+3. Proponer una ruta de formación para el semillero.</pre>`,
+      `Decide cómo vas a recoger los datos (por ejemplo, una encuesta en Google Forms) y a cuántas personas quieres llegar.`,
+      `Guarda todo en un documento de Drive con esta plantilla:<pre>TÍTULO:
+PROBLEMA:
+PREGUNTA:
+OBJETIVOS:
+FUENTES (autor, año, título):
+MÉTODO:</pre>`
     ],
-    reto: "Muéstrale tu pregunta de investigación a un compañero y pídele que te diga si se entiende."
+    reto: "Muéstrale tu pregunta de investigación a un compañero y pídele que te diga con sus palabras qué entendió. Si no coincide con lo que querías decir, mejórala.",
+    evidencia: "Pega aquí el enlace del documento de Drive donde guardaste tu pregunta, tus objetivos y tus 3 fuentes.",
+    preguntas: [
+      {
+        q: "¿Cuál de estas es una buena pregunta de investigación?",
+        op: [
+          "¿Es malo no tener computador?",
+          "¿Qué dificultades tienen los estudiantes de primeros semestres para aprender programación y qué recursos les ayudarían?",
+          "Los estudiantes necesitan computadores.",
+          "Aprender Python."
+        ],
+        ok: 1,
+        expl: "Es concreta, no se responde con sí o no y se puede contestar con datos, por ejemplo con una encuesta."
+      },
+      {
+        q: "¿Con qué empieza normalmente un objetivo general?",
+        op: [
+          "Con un verbo en infinitivo (identificar, analizar, diseñar)",
+          "Con una pregunta",
+          "Con el nombre de un autor",
+          "Con un sí o un no"
+        ],
+        ok: 0,
+        expl: "Los objetivos dicen qué vas a lograr, por eso empiezan con un verbo de acción en infinitivo."
+      },
+      {
+        q: "¿Para qué sirven las fuentes en una investigación?",
+        op: [
+          "Para llenar más páginas",
+          "Para copiar textos completos",
+          "Para respaldar lo que afirmas con evidencia y mostrar qué se sabe ya del tema",
+          "No hacen falta si haces una encuesta"
+        ],
+        ok: 2,
+        expl: "Las fuentes muestran que tu trabajo se apoya en conocimiento existente. Siempre se citan con autor, año y título."
+      },
+      {
+        q: "Haces una encuesta a 30 estudiantes de tu facultad. ¿Qué puedes decir con esos resultados?",
+        op: [
+          "Que representan a todos los estudiantes de la universidad",
+          "Que es un primer sondeo, sin generalizarlo a todos",
+          "Que tu hipótesis ya quedó demostrada",
+          "Que ya no necesitas fuentes"
+        ],
+        ok: 1,
+        expl: "Una muestra pequeña da una primera idea. Una buena investigadora aclara sus límites en lugar de exagerar los resultados."
+      }
+    ]
   },
   {
     icono: "📝", titulo: "Tu proyecto, paso a paso",
@@ -281,17 +392,69 @@ function felicitar() {
     ? '🎉 ¡Etapa completada! Ahora haz el reto y escribe lo que aprendiste.' : '';
 }
 
+function pintarQuiz() {
+  var i = actual, e = etapas[i];
+  if (!e.preguntas) return;
+  var cont = $('quiz');
+  cont.innerHTML = '';
+  var aciertos = 0;
+  e.preguntas.forEach(function (p, k) {
+    var sel = localStorage.getItem('q-' + i + '-' + k);
+    var d = document.createElement('div');
+    d.className = 'pregunta';
+    var h = '<p><strong>' + (k + 1) + '. ' + p.q + '</strong></p>';
+    p.op.forEach(function (o, n) {
+      var cls = 'op';
+      if (sel !== null) {
+        if (n === p.ok) cls += ' correcta';
+        else if (n === Number(sel)) cls += ' incorrecta';
+      }
+      h += '<button class="' + cls + '" data-n="' + n + '"' + (sel !== null ? ' disabled' : '') + '>' + o + '</button>';
+    });
+    if (sel !== null) {
+      h += '<p class="expl">' + (Number(sel) === p.ok ? '✅ ¡Correcto! ' : '❌ Todavía no. ') + p.expl + '</p>';
+      if (Number(sel) === p.ok) aciertos++;
+    }
+    d.innerHTML = h;
+    cont.appendChild(d);
+    d.querySelectorAll('.op').forEach(function (b) {
+      b.onclick = function () {
+        localStorage.setItem('q-' + i + '-' + k, b.dataset.n);
+        pintarQuiz();
+      };
+    });
+  });
+  $('quiz-score').textContent = 'Respuestas correctas: ' + aciertos + ' de ' + e.preguntas.length;
+}
+
 function pintarEtapa() {
   var i = actual, e = etapas[i];
   var h = '<h3>' + e.icono + ' Etapa ' + i + ': ' + e.titulo + '</h3>';
   h += '<p class="logro"><strong>Lo que vas a lograr:</strong> ' + e.logro + '</p>';
-  h += '<ul class="pasos">';
+
+  if (e.entiende) {
+    h += '<div class="entiende"><h4>💡 Entiende</h4>' + e.entiende + '</div>';
+  }
+
+  h += '<h4>🛠️ Practica</h4><ul class="pasos">';
   e.pasos.forEach(function (p, j) {
     h += '<li><input type="checkbox" id="c' + i + '-' + j + '"' + (ok('p-' + i + '-' + j) ? ' checked' : '') + '><div>' + p + '</div></li>';
   });
   h += '</ul>';
   h += '<div id="felicitacion" class="felicitacion"></div>';
+
+  if (e.preguntas) {
+    h += '<h4>✅ Comprueba lo que aprendiste</h4><div id="quiz"></div>';
+    h += '<p id="quiz-score"></p><button class="btn sec" id="rq">Repetir preguntas</button>';
+  }
+
   h += '<div class="reto"><strong>🎯 Reto:</strong> ' + e.reto + '</div>';
+
+  if (e.evidencia) {
+    h += '<label class="etq">📎 Evidencia</label><p class="logro">' + e.evidencia + '</p>';
+    h += '<textarea id="evid" class="campo" placeholder="Pega aquí el enlace o describe lo que hiciste..."></textarea>';
+  }
+
   h += '<label class="etq">📝 Lo que aprendí en esta etapa</label>';
   h += '<textarea id="nota" class="campo" placeholder="Escribe aquí con tus palabras..."></textarea>';
   h += '<div class="nav"><button class="btn sec" id="ant">← Anterior</button><button class="btn" id="sig">Siguiente →</button></div>';
@@ -304,6 +467,19 @@ function pintarEtapa() {
       felicitar();
     };
   });
+
+  if (e.preguntas) {
+    pintarQuiz();
+    $('rq').onclick = function () {
+      e.preguntas.forEach(function (p, k) { localStorage.removeItem('q-' + i + '-' + k); });
+      pintarQuiz();
+    };
+  }
+
+  if (e.evidencia) {
+    $('evid').value = localStorage.getItem('e-' + i) || '';
+    $('evid').oninput = function () { localStorage.setItem('e-' + i, this.value); };
+  }
 
   $('nota').value = localStorage.getItem('n-' + i) || '';
   $('nota').oninput = function () { localStorage.setItem('n-' + i, this.value); };
@@ -332,7 +508,7 @@ document.querySelectorAll('.opcion').forEach(function (b) {
 $('reiniciar').onclick = function () {
   if (confirm('¿Seguro que quieres borrar tu progreso y tus notas?')) {
     Object.keys(localStorage).forEach(function (k) {
-      if (k.indexOf('p-') === 0 || k.indexOf('n-') === 0) localStorage.removeItem(k);
+      if (/^(p|n|q|e)-/.test(k)) localStorage.removeItem(k);
     });
     irA(0, false);
     actualizarProgreso();
