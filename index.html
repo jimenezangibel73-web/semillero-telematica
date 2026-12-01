@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi ruta de aprendizaje en telemática</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <p class="etiqueta">🌱 Semillero de telemática · GIIT</p>
+  <h1>De cero a tu primer proyecto de investigación</h1>
+  <p class="sub">Una ruta de 7 etapas con guías, retos y tu propio registro. Sin computador propio y sin experiencia: solo con ganas de aprender.</p>
+  <a href="#test" class="btn">Empezar ahora 🚀</a>
+  <button id="modo" class="btn claro">🌙 Modo oscuro</button>
+  <p class="autor">Por Angybell Paola Jimenez Rivas · Institución Universitaria de Barranquilla</p>
+</header>
+
+<main>
+
+  <section>
+    <h2>Por qué hice esta página</h2>
+    <p>Estoy en mi primer año de universidad y entré al semillero con muchas ganas, pero sé muy poco y no tengo computador propio. Me recomendaron aprender Arduino y Power BI, y no sabía por dónde empezar. Esta página es el orden que a mí me habría servido, y también mi registro de lo que voy aprendiendo.</p>
+    <p><strong>El semillero trabaja en:</strong></p>
+    <div>
+      <span class="chip">📡 Sistemas de comunicaciones</span>
+      <span class="chip">🌍 Internet de las Cosas</span>
+      <span class="chip">🔗 Redes convergentes</span>
+      <span class="chip">🚀 Redes de nueva generación</span>
+      <span class="chip">📍 Aplicaciones basadas en localización</span>
+      <span class="chip">🔧 Sistemas embebidos</span>
+    </div>
+  </section>
+
+  <section id="test">
+    <h2>¿Por dónde empiezo?</h2>
+    <p>Elige la opción que más se parezca a ti hoy:</p>
+    <div class="opciones">
+      <button class="opcion" data-etapa="0">Casi no he usado computadores</button>
+      <button class="opcion" data-etapa="1">Uso el computador, pero nunca he programado</button>
+      <button class="opcion" data-etapa="2">He programado un poco y quiero ver redes</button>
+      <button class="opcion" data-etapa="3">Ya vi redes y quiero probar Arduino</button>
+      <button class="opcion" data-etapa="6">Ya sé lo básico y quiero hacer mi proyecto</button>
+    </div>
+    <p id="resultado-test" class="resultado"></p>
+  </section>
+
+  <section id="ruta">
+    <h2>Mi ruta paso a paso</h2>
+    <div class="barra-fondo"><div id="barra"></div></div>
+    <p id="progreso-texto" class="progreso-texto"></p>
+    <div id="menu" class="menu"></div>
+    <div id="panel" class="panel"></div>
+    <button id="reiniciar" class="btn sec">Reiniciar todo</button>
+  </section>
+
+  <section id="proyecto">
+    <h2>Mi primer proyecto</h2>
+    <p>Elige una idea y la plantilla se llena sola. Después edítala con tus palabras y sigue la Etapa 6 para hacerlo.</p>
+    <div id="ideas" class="ideas"></div>
+
+    <div class="plantilla">
+      <label class="etq">Problema</label>
+      <textarea class="campo" data-key="problema" placeholder="¿Qué situación quiero mejorar o entender?"></textarea>
+      <label class="etq">Pregunta de investigación</label>
+      <textarea class="campo" data-key="pregunta" placeholder="¿Qué quiero responder?"></textarea>
+      <label class="etq">Herramientas</label>
+      <textarea class="campo" data-key="herramientas" placeholder="¿Con qué lo voy a hacer?"></textarea>
+      <label class="etq">Resultado esperado</label>
+      <textarea class="campo" data-key="resultado" placeholder="¿Qué voy a mostrar al final?"></textarea>
+      <label class="etq">Fecha para mostrar mi avance</label>
+      <textarea class="campo" data-key="fecha" placeholder="Ejemplo: en dos semanas"></textarea>
+    </div>
+    <button id="borrar-proyecto" class="btn sec">Borrar plantilla</button>
+  </section>
+
+</main>
+
+<footer>
+  <p>Angybell Paola Jimenez Rivas · Semillerista de telemática</p>
+</footer>
+
+<script>
+/* ============================================================
+   AQUÍ ESTÁ TODO EL CONTENIDO DE LAS ETAPAS.
+   Para cambiar un texto, edita lo que está entre comillas invertidas.
+   Para agregar un paso, copia una línea de "pasos" y cámbiale el texto.
+   ============================================================ */
+var etapas = [
+  {
+    icono: "💻", titulo: "Manejo básico del computador",
+    logro: "Tener tus trabajos ordenados en carpetas y en la nube.",
+    pasos: [
+      `Entra a <a href="https://drive.google.com" target="_blank">drive.google.com</a> con tu cuenta de Google.`,
+      `Crea una carpeta llamada «Semillero» (botón «Nuevo», luego «Carpeta»).`,
+      `Sube un archivo y ponle un nombre claro, por ejemplo <code>taller_redes_1.docx</code>.`,
+      `Practica los atajos: Ctrl + C (copiar), Ctrl + V (pegar), Ctrl + S (guardar) y Ctrl + Z (deshacer).`
+    ],
+    reto: "Organiza todos tus trabajos de este semestre en carpetas por materia."
+  },
+  {
+    icono: "🐍", titulo: "Lógica y programación",
+    logro: "Escribir un programa en Python que pida datos y calcule un resultado.",
+    pasos: [
+      `Entra a <a href="https://colab.research.google.com" target="_blank">Google Colab</a> y elige «Cuaderno nuevo».`,
+      `En la primera celda escribe esto y presiona Shift + Enter:<pre>print("Hola, mundo")</pre>`,
+      `Prueba variables y datos del usuario:<pre>nombre = input("¿Cómo te llamas? ")
+print("Hola", nombre)</pre>`,
+      `Prueba un condicional:<pre>edad = int(input("¿Cuántos años tienes? "))
+if edad &gt;= 18:
+    print("Eres mayor de edad")
+else:
+    print("Eres menor de edad")</pre>`,
+      `Prueba un ciclo y una función:<pre>for i in range(5):
+    print(i)
+
+def doble(n):
+    return n * 2
+
+print(doble(4))</pre>`
+    ],
+    reto: "Escribe un programa que pida dos números y muestre su suma."
+  },
+  {
+    icono: "🌐", titulo: "Redes",
+    logro: "Conectar dos computadores y comprobar que se comunican.",
+    pasos: [
+      `Entra a <a href="https://www.netacad.com" target="_blank">Networking Academy</a>, crea tu cuenta y descarga Packet Tracer (o usa el de los computadores de la universidad).`,
+      `Arrastra al área de trabajo dos PC y un switch.`,
+      `Conéctalos con el cable de cobre directo: PC, switch, PC.`,
+      `En cada PC ve a «Desktop», luego «IP Configuration», y pon PC0 = <code>192.168.1.1</code> y PC1 = <code>192.168.1.2</code>, ambas con máscara <code>255.255.255.0</code>.`,
+      `En PC0 abre «Command Prompt» y escribe <code>ping 192.168.1.2</code>. Si responde, funcionó.`
+    ],
+    reto: "Agrega un tercer PC y comprueba con ping que los tres se comunican."
+  },
+  {
+    icono: "🔌", titulo: "Arduino e Internet de las Cosas",
+    logro: "Hacer parpadear un LED en un simulador y leer un sensor.",
+    pasos: [
+      `Entra a <a href="https://www.tinkercad.com" target="_blank">tinkercad.com</a>, crea una cuenta y elige «Circuitos», luego «Crear nuevo circuito».`,
+      `Arrastra una placa Arduino Uno, un LED y una resistencia de 220 ohmios.`,
+      `Conecta el pin 13 a la resistencia, la resistencia al lado largo del LED y el lado corto a GND.`,
+      `Abre «Código», cambia a «Texto» y pega:<pre>void setup() {
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(1000);
+  digitalWrite(13, LOW);
+  delay(1000);
+}</pre>`,
+      `Presiona «Iniciar simulación». El LED debe parpadear cada segundo.`
+    ],
+    reto: "Cambia el delay para que parpadee más rápido y luego agrega un sensor de temperatura TMP36 (se lee con analogRead(A0))."
+  },
+  {
+    icono: "📊", titulo: "Datos y Power BI",
+    logro: "Hacer un gráfico con datos reales y sacar una conclusión.",
+    pasos: [
+      `Abre <a href="https://sheets.google.com" target="_blank">Google Sheets</a> y crea una tabla con dos columnas, por ejemplo «Herramienta» y «Estudiantes que la tienen».`,
+      `Escribe 5 filas de datos de prueba.`,
+      `Selecciona la tabla y ve a «Insertar», luego «Gráfico».`,
+      `Prueba una fórmula: <code>=PROMEDIO(B2:B6)</code>.`,
+      `Cuando domines esto, sigue la ruta para principiantes de <a href="https://learn.microsoft.com/training/powerplatform/power-bi/" target="_blank">Power BI en Microsoft Learn</a> (el programa se usa en computadores con Windows).`
+    ],
+    reto: "Haz una tabla con 5 datos reales (por ejemplo, las horas que estudias cada día) y grafícala."
+  },
+  {
+    icono: "🔬", titulo: "Investigar",
+    logro: "Tener una idea de proyecto clara y con fuentes.",
+    pasos: [
+      `Escribe en 5 líneas el problema que quieres estudiar.`,
+      `Conviértelo en una pregunta de investigación.`,
+      `Busca 3 fuentes en <a href="https://scholar.google.com" target="_blank">Google Académico</a> y anota autor, año y título.`,
+      `Escribe un objetivo general y tres objetivos específicos. Ejemplo:<pre>General: identificar las barreras que tienen los
+estudiantes nuevos para aprender telemática.
+
+Específicos:
+1. Conocer qué herramientas y equipos tienen.
+2. Identificar qué les impide aprender más.
+3. Proponer una ruta de formación para el semillero.</pre>`
+    ],
+    reto: "Muéstrale tu pregunta de investigación a un compañero y pídele que te diga si se entiende."
+  },
+  {
+    icono: "📝", titulo: "Tu proyecto, paso a paso",
+    logro: "Hacer una encuesta real, analizar los resultados y presentar una propuesta al semillero.",
+    pasos: [
+      `Elige una idea en la sección «Mi primer proyecto» (más abajo) y completa tu plantilla de problema y pregunta.`,
+      `Entra a <a href="https://forms.google.com" target="_blank">forms.google.com</a> y crea un formulario en blanco. Hazlo anónimo: no pidas nombre ni correo.`,
+      `Escribe unas 6 preguntas cortas. Por ejemplo:<pre>1. ¿En qué semestre estás?
+2. ¿Tienes computador propio? (Sí / No / Comparto uno)
+3. ¿Qué herramientas has usado? (Python, Packet Tracer,
+   Arduino o Tinkercad, Excel, Power BI, ninguna)
+4. ¿Qué te impide aprender más? (no tengo equipo, no sé
+   por dónde empezar, no hay quien me guíe, falta de
+   tiempo, internet)
+5. ¿Qué te gustaría aprender primero?
+6. ¿Te serviría una ruta guiada y gratuita?</pre>`,
+      `Pruébala con 3 compañeros y corrige las preguntas que no entiendan.`,
+      `Comparte el enlace por WhatsApp o en los grupos de la universidad. Meta: al menos 30 respuestas.`,
+      `En Forms entra a «Respuestas»: ya muestra gráficos automáticos. Para hacer los tuyos, pulsa «Vincular con Hojas de cálculo» y en Sheets usa «Insertar», luego «Gráfico».`,
+      `Haz 3 gráficos y escribe 3 conclusiones: qué barrera es la más frecuente, qué herramienta casi nadie conoce y qué propondrías al semillero.`,
+      `Resume todo en una página con esta plantilla:<pre>TÍTULO:
+PROBLEMA:
+PREGUNTA:
+MÉTODO (cómo lo hice):
+RESULTADOS (3 gráficos o datos):
+CONCLUSIONES:
+PROPUESTA PARA EL SEMILLERO:</pre>`
+    ],
+    reto: "Presenta tus resultados al semillero con 3 gráficos y una propuesta concreta. Aclara que es un primer sondeo, no un estudio de toda la universidad."
+  }
+];
+
+var ideas = [
+  { t: "🎓 Barreras para aprender", l: "Análisis de datos",
+    problema: "Muchos estudiantes nuevos quieren aprender telemática pero no tienen equipo ni una ruta clara.",
+    pregunta: "¿Qué dificultades tienen los estudiantes de primeros semestres para aprender programación, redes y Arduino?",
+    herramientas: "Google Forms, Google Sheets, Power BI" },
+  { t: "🌡️ Medidor de temperatura", l: "Sistemas embebidos e IoT",
+    problema: "No sabemos si los salones se calientan demasiado durante el día.",
+    pregunta: "¿Cómo medir la temperatura de un salón y mostrar una alerta cuando sube mucho?",
+    herramientas: "Tinkercad, Arduino, sensor TMP36" },
+  { t: "🖧 Red de un salón de sistemas", l: "Redes",
+    problema: "Un salón de sistemas necesita que sus computadores se comuniquen de forma ordenada.",
+    pregunta: "¿Cómo diseñar la red de un salón de sistemas con dos subredes y comprobar que funciona?",
+    herramientas: "Cisco Packet Tracer, ping" },
+  { t: "📶 Mapa de señal de Wi-Fi", l: "Aplicaciones basadas en localización",
+    problema: "En algunas zonas de la universidad la señal de Wi-Fi parece débil, pero no hay datos.",
+    pregunta: "¿En qué zonas del campus es más débil la señal de Wi-Fi y cómo se podría registrar?",
+    herramientas: "Celular, Google Sheets, Power BI" }
+];
+
+/* ============================================================
+   DE AQUÍ PARA ABAJO ES EL FUNCIONAMIENTO (no hace falta tocarlo)
+   ============================================================ */
+var $ = function (id) { return document.getElementById(id); };
+var actual = 0;
+
+function ok(k) { return localStorage.getItem(k) === '1'; }
+
+function etapaCompleta(i) {
+  for (var j = 0; j < etapas[i].pasos.length; j++) {
+    if (!ok('p-' + i + '-' + j)) return false;
+  }
+  return true;
+}
+
+function pintarMenu() {
+  var m = $('menu');
+  m.innerHTML = '';
+  etapas.forEach(function (e, i) {
+    var b = document.createElement('button');
+    b.className = 'circulo' + (i === actual ? ' activa' : '') + (etapaCompleta(i) ? ' completa' : '');
+    b.innerHTML = etapaCompleta(i) ? '✔' : e.icono;
+    b.title = 'Etapa ' + i + ': ' + e.titulo;
+    b.onclick = function () { irA(i, false); };
+    m.appendChild(b);
+  });
+}
+
+function actualizarProgreso() {
+  var total = 0, hechos = 0;
+  etapas.forEach(function (e, i) {
+    e.pasos.forEach(function (p, j) {
+      total++;
+      if (ok('p-' + i + '-' + j)) hechos++;
+    });
+  });
+  var pct = Math.round(hechos / total * 100);
+  $('barra').style.width = pct + '%';
+  $('progreso-texto').textContent = hechos + ' de ' + total + ' pasos completados (' + pct + '%)';
+  pintarMenu();
+}
+
+function felicitar() {
+  $('felicitacion').textContent = etapaCompleta(actual)
+    ? '🎉 ¡Etapa completada! Ahora haz el reto y escribe lo que aprendiste.' : '';
+}
+
+function pintarEtapa() {
+  var i = actual, e = etapas[i];
+  var h = '<h3>' + e.icono + ' Etapa ' + i + ': ' + e.titulo + '</h3>';
+  h += '<p class="logro"><strong>Lo que vas a lograr:</strong> ' + e.logro + '</p>';
+  h += '<ul class="pasos">';
+  e.pasos.forEach(function (p, j) {
+    h += '<li><input type="checkbox" id="c' + i + '-' + j + '"' + (ok('p-' + i + '-' + j) ? ' checked' : '') + '><div>' + p + '</div></li>';
+  });
+  h += '</ul>';
+  h += '<div id="felicitacion" class="felicitacion"></div>';
+  h += '<div class="reto"><strong>🎯 Reto:</strong> ' + e.reto + '</div>';
+  h += '<label class="etq">📝 Lo que aprendí en esta etapa</label>';
+  h += '<textarea id="nota" class="campo" placeholder="Escribe aquí con tus palabras..."></textarea>';
+  h += '<div class="nav"><button class="btn sec" id="ant">← Anterior</button><button class="btn" id="sig">Siguiente →</button></div>';
+  $('panel').innerHTML = h;
+
+  e.pasos.forEach(function (p, j) {
+    $('c' + i + '-' + j).onchange = function () {
+      localStorage.setItem('p-' + i + '-' + j, this.checked ? '1' : '0');
+      actualizarProgreso();
+      felicitar();
+    };
+  });
+
+  $('nota').value = localStorage.getItem('n-' + i) || '';
+  $('nota').oninput = function () { localStorage.setItem('n-' + i, this.value); };
+  $('ant').onclick = function () { if (actual > 0) irA(actual - 1, false); };
+  $('sig').onclick = function () { if (actual < etapas.length - 1) irA(actual + 1, false); };
+  felicitar();
+}
+
+function irA(i, desplazar) {
+  actual = i;
+  pintarEtapa();
+  pintarMenu();
+  if (desplazar) $('ruta').scrollIntoView({ behavior: 'smooth' });
+}
+
+/* Test */
+document.querySelectorAll('.opcion').forEach(function (b) {
+  b.onclick = function () {
+    var n = Number(b.dataset.etapa);
+    $('resultado-test').textContent = '👉 Te recomiendo empezar por la Etapa ' + n + ': ' + etapas[n].titulo + '.';
+    irA(n, true);
+  };
+});
+
+/* Reiniciar */
+$('reiniciar').onclick = function () {
+  if (confirm('¿Seguro que quieres borrar tu progreso y tus notas?')) {
+    Object.keys(localStorage).forEach(function (k) {
+      if (k.indexOf('p-') === 0 || k.indexOf('n-') === 0) localStorage.removeItem(k);
+    });
+    irA(0, false);
+    actualizarProgreso();
+  }
+};
+
+/* Modo oscuro */
+$('modo').onclick = function () { document.body.classList.toggle('oscuro'); };
+
+/* Proyecto */
+var campos = document.querySelectorAll('.plantilla .campo');
+
+campos.forEach(function (c) {
+  c.value = localStorage.getItem('proy-' + c.dataset.key) || '';
+  c.oninput = function () { localStorage.setItem('proy-' + c.dataset.key, c.value); };
+});
+
+function llenar(clave, valor) {
+  var c = document.querySelector('.plantilla .campo[data-key="' + clave + '"]');
+  c.value = valor;
+  localStorage.setItem('proy-' + clave, valor);
+}
+
+ideas.forEach(function (idea) {
+  var d = document.createElement('div');
+  d.className = 'idea';
+  d.innerHTML = '<h4>' + idea.t + '</h4><p>Línea: ' + idea.l + '</p><button class="btn">Usar esta idea</button>';
+  d.querySelector('button').onclick = function () {
+    llenar('problema', idea.problema);
+    llenar('pregunta', idea.pregunta);
+    llenar('herramientas', idea.herramientas);
+    document.querySelector('.plantilla').scrollIntoView({ behavior: 'smooth' });
+  };
+  $('ideas').appendChild(d);
+});
+
+$('borrar-proyecto').onclick = function () {
+  if (confirm('¿Seguro que quieres borrar tu plantilla?')) {
+    campos.forEach(function (c) {
+      c.value = '';
+      localStorage.removeItem('proy-' + c.dataset.key);
+    });
+  }
+};
+
+/* Inicio */
+irA(0, false);
+actualizarProgreso();
+</script>
+
+</body>
+</html>
